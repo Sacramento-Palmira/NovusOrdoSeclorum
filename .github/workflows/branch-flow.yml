@@ -1,0 +1,37 @@
+name: Branch Flow Validation
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Validate branch direction
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          HEAD="$HEAD_REF"
+          BASE="$BASE_REF"
+
+          case "$HEAD:$BASE" in
+            *:Develop)
+              echo "Valid: any branch -> Develop"
+              ;;
+            Develop:PreRelease)
+              echo "Valid: Develop -> PreRelease"
+              ;;
+            PreRelease:Release)
+              echo "Valid: PreRelease -> Release"
+              ;;
+            Release:Stable)
+              echo "Valid: Release -> Stable"
+              ;;
+            *)
+              echo "Invalid branch direction: $HEAD -> $BASE"
+              exit 1
+              ;;
+          esac
