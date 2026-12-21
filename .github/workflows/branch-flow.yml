@@ -15,8 +15,11 @@ jobs:
           BASE="${{ github.base_ref }}"
 
           case "$HEAD:$BASE" in
-            Developer:PreRelease)
-              echo "Valid: Developer -> PreRelease"
+            *:Develop)
+              echo "Valid: any branch -> Develop"
+              ;;
+            Develop:PreRelease)
+              echo "Valid: Develop -> PreRelease"
               ;;
             PreRelease:Release)
               echo "Valid: PreRelease -> Release"
