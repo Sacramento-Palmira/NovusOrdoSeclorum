@@ -10,9 +10,12 @@ jobs:
 
     steps:
       - name: Validate branch direction
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_REF: ${{ github.base_ref }}
         run: |
-          HEAD="${{ github.head_ref }}"
-          BASE="${{ github.base_ref }}"
+          HEAD="$HEAD_REF"
+          BASE="$BASE_REF"
 
           case "$HEAD:$BASE" in
             *:Develop)
