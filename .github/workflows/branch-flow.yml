@@ -18,8 +18,8 @@ jobs:
             *:Develop)
               echo "Valid: any branch -> Develop"
               ;;
-            Developer:PreRelease)
-              echo "Valid: Developer -> PreRelease"
+            Develop:PreRelease)
+              echo "Valid: Develop -> PreRelease"
               ;;
             PreRelease:Release)
               echo "Valid: PreRelease -> Release"
